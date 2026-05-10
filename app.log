@@ -1,0 +1,16 @@
+2026-05-10 18:58:53,716 - app.database - INFO - Database connection established successfully
+2026-05-10 18:58:53,718 - app.router - INFO - GET /customers/ with skip=0, limit=10
+2026-05-10 18:58:53,732 - app.crud - INFO - Retrieved 10 customers with skip=0, limit=10
+2026-05-10 18:58:53,827 - app.database - INFO - Database connection closed
+2026-05-10 19:05:29,577 - app.database - INFO - Database connection established successfully
+2026-05-10 19:05:29,578 - app.router - INFO - GET /customers/112
+2026-05-10 19:05:29,589 - app.crud - INFO - Customer found: ID 112
+2026-05-10 19:05:29,590 - app.database - INFO - Database connection closed
+2026-05-10 19:17:55,658 - app.database - INFO - Database connection established successfully
+2026-05-10 19:17:55,660 - app.router - INFO - GET /customers/ with skip=0, limit=10
+2026-05-10 19:17:55,663 - app.crud - INFO - Retrieved 10 customers with skip=0, limit=10
+2026-05-10 19:17:55,773 - app.database - INFO - Database connection closed
+2026-05-10 19:18:00,361 - app.database - INFO - Database connection established successfully
+2026-05-10 19:18:00,362 - app.router - INFO - GET /customers/ with skip=0, limit=100
+2026-05-10 19:18:00,367 - app.crud - INFO - Retrieved 100 customers with skip=0, limit=100
+2026-05-10 19:18:00,764 - app.database - INFO - Database connection closed
