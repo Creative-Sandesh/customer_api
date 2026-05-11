@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import select
-from . import models, schemas
+from app import models, schemas
 import logging
 
 logger = logging.getLogger(__name__)
@@ -18,6 +18,47 @@ def get_customer(db: Session, customer_id: int):
         logger.warning(f"Customer not found: ID {customer_id}")
         return None
 
+def _count_model(db: Session, model, model_name: str) -> int:
+    logger.info(f"Starting count query for {model_name}")
+    try:
+        count = db.query(model).count()
+        logger.info(f"Completed count query for {model_name}: {count}")
+        return count
+    except Exception as e:
+        logger.error(f"Error counting {model_name}: {e}")
+        raise
+
+
+def count_customers(db: Session) -> int:
+    return _count_model(db, models.Customer, "customers")
+
+
+def count_orders(db: Session) -> int:
+    return _count_model(db, models.Order, "orders")
+
+
+def count_products(db: Session) -> int:
+    return _count_model(db, models.Product, "products")
+
+
+def count_employees(db: Session) -> int:
+    return _count_model(db, models.Employee, "employees")
+
+
+def count_offices(db: Session) -> int:
+    return _count_model(db, models.Office, "offices")
+
+
+def count_payments(db: Session) -> int:
+    return _count_model(db, models.Payment, "payments")
+
+
+def count_orderdetails(db: Session) -> int:
+    return _count_model(db, models.OrderDetail, "orderdetails")
+
+
+def count_productlines(db: Session) -> int:
+    return _count_model(db, models.ProductLine, "productlines")
 def get_customers(db: Session, skip: int = 0, limit: int = 10):
     customers = db.query(models.Customer).offset(skip).limit(limit).all()
     logger.info(f"Retrieved {len(customers)} customers with skip={skip}, limit={limit}")
